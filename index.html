@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>N8N Integrasi WhatsApp dan AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #e9f2fa;
+      color: #333;
+    }
+
+    header {
+      background: #0a75c2;
+      color: #fff;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.2em;
+      flex-grow: 1;
+    }
+
+    header {
+      font-size: 1.4em;
+      cursor: pointer;
+    }
+
+    .content-box {
+      background: #fff;
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 30px 45px;
+      border-radius: 6px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    h2 {
+      font-size: 1.5em;
+      line-height: 1.4em;
+      margin-top: 0.3em;
+    }
+
+    p {
+      font-size: 0.95em;
+      line-height: 1.7em;
+      color: #444;
+    }
+
+    a {
+      color: #0a75c2;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .video-thumb {
+      position: relative;
+      background: #ddd;
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      overflow: hidden;
+      margin: 20px 0;
+    }
+
+    .video-thumb img {
+      width: 100%;
+      display: block;
+    }
+
+    .play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .play-btn span {
+      color: #fff;
+      font-size: 24px;
+    }
+
+    .highlight-box {
+      background: #f0f8ff;
+      border-left: 4px solid #1783c4;
+      padding: 12px;
+      margin: 25px 0;
+      font-size: 0.95em;
+      font-weight: 500;
+      color: #055a8c;
+      text-align: center;
+      border-radius: 6px;
+    }
+
+    .cta {
+      background: #28a745;
+      color: #fff;
+      text-align: center;
+      padding: 10px;
+      border-radius: 5px;
+      margin: 20px 0;
+      font-size: 0.9em;
+    }
+
+    .cta:hover {
+      background: #218838;
+    }
+
+    footer {
+      background: #f5f5f5;
+      border-top: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+      font-size: 0.8em;
+      color: #555;
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 80px;
+      right: 20px;
+      background: #25D366;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .judul {
+      font-size: 30px;
+      text-align: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .map-container {
+      margin-top: 15px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      margin-top: 30px;
+    }
+
+    .faq-section h3 {
+      font-size: 1.3em;
+      color: #1783c4;
+      margin-bottom: 15px;
+    }
+
+    .faq-item {
+      margin-bottom: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+    }
+
+    .faq-question {
+      width: 100%;
+      background: #000;
+      color: #fff;
+      padding: 12px 15px;
+      border: none;
+      text-align: left;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 0.95em;
+      transition: background 0.2s ease;
+    }
+
+    .faq-question:hover {
+      background: #333;
+    }
+
+    .faq-answer {
+      display: none;
+      background: #fff;
+      padding: 12px 15px;
+      border-top: 1px solid #ddd;
+      font-size: 0.9em;
+      color: #444;
+    }
+
+    .teks1 {
+      text-align: center;
+    }
+
+    /* Active FAQ */
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+
+    /* highlight */
+    .kuning {
+      background: #fffb00;
+      padding: 2px 4px;
+    }
+
+    /* ini hr */
+    hr {
+      width: 80%; 
+      border-top: 1px solid #ccc;
+      border-bottom: none;
+      border-left: none;
+      border-right: none;
+    }
+    
+  </style>
+</head>
+<body>
+
+  <div class="content-box">
+    <h1 style="text-align: center;">Offline Class AI Agent Enginer Siap bikin WhatsApp kamu lebih canggih dan otomatis <span class="kuning">pakai N8N!</span></h1>
+    <div class="teks1"><h4>Pengen tahu cara mudah integrasi WhatsApp dengan AI DeepSeek pakai N8N? Di kelas ini, kita bakal bahas langkah demi langkah caranya, plus cara nambahin <i>memory</i> dan <span class="kuning"><i>pengetahuan khusus</i></span> supaya percakapan jadi lebih pintar dan personal.</h4>
+    </div>
+    <h2><div class="highlight-box">
+    <strong> Siap-siap bikin WhatsApp kamu lebih canggih dan otomatis pakai N8N! </strong>
+    </div></h2>
+
+    <div class="video-thumb">
+      <img src="https://images.unsplash.com/photo-1526378722484-bd91ca387e72?q=80&w=800" alt="Video Thumbnail">
+      <div class="play-btn"><span>▶</span></div>
+    </div>
+    <hr>
+    <h3><br>kamu mungkin bertanya: <br> <br><h2 style="text-align: center;"><i>“Apa masih ada tempat buat saya? Gimana caranya bisa bersaing kalau yang lain udah mulai duluan dan jauh didepan?”</i></h2></h3>
+    <p style="font-size: 18px;">Pertanyaan itu valid. Wajar kamu ragu. <br><br>Tapi justru di sinilah banyak orang keliru. <br><br>Menjadi AI Agent Enginer bukan soal paling awal. <span class="kuning"><i>Tapi siapa yang konsisten belajar, sabar, dan punya tekat yang kuat.</i></span></p>
+    <hr>
+    <br>
+    <h3 style="text-align: center;">Memperkenalkan...</h3>
+    <br><h1 style="text-align: center; color: green; font-size: 40px;">Ai Agent Class - Blueprint N8N Pemula Naik Level</h1>
+    <br>
+    <h1>// ini kasi gambar nanti</h1>
+    <br>
+    <p style="text-align: center; font-size: 20 px ;">kelas online untuk kamu yang ingin serius membangun karier sebagai content creator yang otentik dan menghasilkan, serta tidak mau sekadar ikut-ikutan tren.</p>
+    <h1 style="text-align: center;"><span class="kuning">FREE SERVER 1 MINGGU</span></h1>
+    <br><p style="font-size: 15px;">(pake gak servernya dari komputer kita yang di kasi n8n duplikat di dockernya)</p>
+    <hr>
+
+<div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; line-height: 1.6;">
+
+    <h2 style="font-size: 24px; color: #333; margin-bottom: 30px;">
+      Kenapa Kelas ini Berbeda?
+    </h2>
+
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 18px; margin-bottom: 5px; color: #333;">
+        <span style="font-size: 22px; color: #E74C3C; margin-right: 8px;">🎯</span> Pengalaman Nyata
+      </h3>
+      <p style="margin-top: 0; color: #555;">
+        <span style="font-size: 18px; color: #27AE60; margin-right: 5px;">✓</span> Materi yang diajarkan berasal dari pengalaman yang sudah dilakukan.
+      </p>
+      <hr style="border: 0; height: 1px; background-color: #ddd; margin: 15px 0;">
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 18px; margin-bottom: 5px; color: #333;">
+        <span style="font-size: 22px; color: #F39C12; margin-right: 8px;">🕒</span> Ada Arah yang Jelas
+      </h3>
+      <p style="margin-top: 0; color: #555;">
+        <span style="font-size: 18px; color: #27AE60; margin-right: 5px;">✓</span> Belajar membuat Ai agent yang dapat digunakan oleh masyarakart atau personal.
+      </p>
+      <hr style="border: 0; height: 1px; background-color: #ddd; margin: 15px 0;">
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 18px; margin-bottom: 5px; color: #333;">
+        <span style="font-size: 22px; color: #2ECC71; margin-right: 8px;">🌱</span> Fleksibel Tapi Efektif / tersedia script langsung jalan
+      </h3>
+      <p style="margin-top: 0; color: #555;">
+        <span style="font-size: 18px; color: #27AE60; margin-right: 5px;">✓</span> Cocok untuk siapapun kamu, bahkan karyawan sekalipun, karena materi bisa diakses kapanpun. / saya akan memberikan script untuk server linux dan installasi semua nya (docker n8n whatsapp) menjadi 1 script yang dijalankan dengan mudah
+      </p>
+      <hr style="border: 0; height: 1px; background-color: #ddd; margin: 15px 0;">
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <h3 style="font-size: 18px; margin-bottom: 5px; color: #333;">
+        <span style="font-size: 22px; color: #3498DB; margin-right: 8px;">👥</span> Didampingi 12 Bulan
+      </h3>
+      <p style="margin-top: 0; color: #555;">
+        <span style="font-size: 18px; color: #27AE60; margin-right: 5px;">✓</span> Saya akan membimbing, evaluasi, dan membantu kamu tumbuh secara konsisten dan terarah.
+      </p>
+      <hr style="border: 0; height: 1px; background-color: #ddd; margin: 15px 0;">
+    </div>
+  </div>
+
+    <div class="cta"> Kelas Akan Dilaksanakan di</div>
+
+    <!-- ini Google Maps -->
+    <div class="map-container">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3953.1267773280717!2d110.76248921477623!3d-7.584127192453417!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a15f08d229c57%3A0x272fa4bb5839fcda!2sUrban%20Senopati%20Gentan!5e0!3m2!1sid!2sid!4v1731234567890!5m2!1sid!2sid"
+        width="100%"
+        height="300"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <!-- ini FAQ -->
+    <div class="faq-section">
+      <h3>Pertanyaan yang Sering Diajukan</h3>
+
+      <div class="faq-item">
+        <button class="faq-question">Apakah perlu punya pengalaman pakai N8N?</button>
+        <div class="faq-answer">
+          <p>Tidak perlu! Kelas ini dibuat langkah demi langkah supaya pemula bisa langsung praktek dari awal tanpa perlu pengalaman teknis mendalam.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Apakah ada sesi Zoom atau bimbingan langsung?</button>
+        <div class="faq-answer">
+          <p>Ya, akan ada sesi Zoom tambahan untuk membimbing kamu secara langsung dan menjawab pertanyaan seputar implementasi N8N dan AI DeepSeek.</p>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-question">Berapa lama akses materi tersedia?</button>
+        <div class="faq-answer">
+          <p>Akses materi berlaku seumur hidup! Kamu bisa kembali menonton ulang kapan saja tanpa batas waktu.</p>
+        </div>
+      </div>
+
+    </div>
+  <div class="wa-float" title="WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="30" alt="WA">
+  </div>
+
+  <script>
+    document.querySelector('.wa-float').addEventListener('click', function() {
+      alert('Buka WhatsApp Channel LOMAN');
+    });
+
+    document.querySelector('.play-btn').addEventListener('click', function() {
+      alert('Putar video tutorial N8N!');
+    });
+
+    // FAQ Expand/Collapse
+    const faqItems = document.querySelectorAll('.faq-item');
+
+    faqItems.forEach(item => {
+      item.querySelector('.faq-question').addEventListener('click', () => {
+        item.classList.toggle('active');
+      });
+    });
+  </script>
+
+</body>
+</html>
